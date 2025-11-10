@@ -78,6 +78,7 @@ Configure behavior with the `MODE` environment variable:
 
 ### Essential Specialized Tools
 - **`get_term_types`** — Retrieve available term types
+- **`get_priorities`** — Retrieve all priorities
 - **`find_existing_responsibility_terms`** — Check existing action-object term combinations
 - **`create_term`** — Create individual terms with AI metadata
 - **`update_term`** — Update individual terms with AI metadata
@@ -86,12 +87,12 @@ AI metadata behavior:
 - Create: include `aiMetadata` only for the term(s) you want marked/recorded as AI-generated; others remain unchanged.
 - Update: include `aiMetadata` only for term(s) you intend to change; omitting it leaves existing AI fields as-is.
 
-### Supported Entities (22 Types)
+### Supported Entities (23 Types)
 - **Core**: Departments, Professions, Languages, Countries, Cities
 - **Content**: Actions, Objects, Responsibilities, Formats  
 - **Organization**: Industries, Sub-Industries, Tools, Tool Types
 - **System**: Statuses, Term Types, Individual Terms
-- **Management**: Shifts, Currencies, Rates, Levels, Positions, Skills
+- **Management**: Shifts, Currencies, Rates, Levels, Positions, Skills, Priorities
 
 ## 📚 Common Usage Patterns
 
@@ -148,7 +149,7 @@ AI metadata behavior:
 - **`index.js`** - Main MCP server with official SDK integration
 - **`config.js`** - Environment validation and configuration
 - **`api.js`** - HTTP client with caching, timeouts, and error handling
-- **`entities.js`** - CRUD operations for all 16 entity types
+- **`entities.js`** - CRUD operations for all 23 entity types
 - **`tools.js`** - MCP tool definitions with JSON Schema validation
 - **`handlers.js`** - Tool handler mappings and routing
 
@@ -162,7 +163,7 @@ AI metadata behavior:
 
 ## 🧪 Testing Status
 
-### ✅ Comprehensive Testing Complete (22/22 Entities)
+### ✅ Comprehensive Testing Complete (23/23 Entities)
 
 | Entity Category | Entities | Status | Features Tested |
 |----------------|----------|--------|-----------------|
@@ -172,7 +173,7 @@ AI metadata behavior:
 | **Organization** | Industries, Sub-Industries | ✅ Complete | Parent-child relationships |
 | **System** | Tools, Tool Types, Formats | ✅ Complete | Many-to-many relationships |
 | **Meta** | Statuses, Term Types, Terms | ✅ Complete | Individual term management |
-| **Management** | Shifts, Currencies, Rates, Levels, Positions, Skills | ✅ Complete | Time, financial, position, role, and skill management |
+| **Management** | Shifts, Currencies, Rates, Levels, Positions, Skills, Priorities | ✅ Complete | Time, financial, position, role, skill, and priority management |
 
 ### Key Testing Results
 - **✅ Schema Validation**: All entity schemas validated against actual API
@@ -247,6 +248,7 @@ All requests include `Authorization: Bearer <API_TOKEN>` header.
 - `/api/token/tool-types` - Tool type definitions
 - `/api/token/formats` - Format specifications
 - `/api/token/statuses` - Status management
+- `/api/token/priorities` - Priority management
 - `/api/token/term-types` - Term type definitions
 - `/api/token/terms` - Individual term management
 - `/api/token/shifts` - Working time management
@@ -345,6 +347,6 @@ MIT License - see LICENSE file for details.
 
 ---
 
-**Status**: ✅ **Production Ready** - All 22 entities tested and validated
+**Status**: ✅ **Production Ready** - All 23 entities tested and validated
 
 Built with ❤️ using the official Model Context Protocol SDK

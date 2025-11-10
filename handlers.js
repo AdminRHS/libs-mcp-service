@@ -5,6 +5,8 @@ import {
   getProfessions, getProfession, createProfession, updateProfession,
   // Status functions
   getStatuses, getStatus, createStatus, updateStatus,
+  // Priority functions
+  getPriorities, getPriority,
   // Language functions
   getLanguages, getLanguage, createLanguage, updateLanguage,
   // Term Type functions
@@ -60,6 +62,8 @@ const ALIASES = {
   'language': 'languages', 'languages': 'languages',
   // statuses
   'статус': 'statuses', 'статуси': 'statuses', 'статусы': 'statuses', 'status': 'statuses', 'statuses': 'statuses',
+  // priorities
+  'пріоритет': 'priorities', 'пріоритети': 'priorities', 'приоритет': 'priorities', 'приоритеты': 'priorities', 'priority': 'priorities', 'priorities': 'priorities',
   // countries
   'країна': 'countries', 'країни': 'countries', 'страна': 'countries', 'страны': 'countries', 'country': 'countries', 'countries': 'countries',
   // cities
@@ -130,6 +134,10 @@ const RESOURCE_MAP = {
     get: getStatus,
     create: createStatus,
     update: updateStatus,
+  },
+  priorities: {
+    list: getPriorities,
+    get: getPriority,
   },
   countries: {
     list: getCountries,
@@ -298,6 +306,10 @@ const toolHandlers = {
   get_status: getStatus,
   create_status: createStatus,
   update_status: updateStatus,
+  
+  // Priority handlers
+  get_priorities: getPriorities,
+  get_priority: getPriority,
   
   // Language handlers
   get_languages: getLanguages,

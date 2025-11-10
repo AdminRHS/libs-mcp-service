@@ -149,6 +149,18 @@ async function updateStatus(statusId, data) {
   });
 }
 
+// Priority functions
+async function getPriorities(params = {}) {
+  const query = buildListQuery(params);
+  return await makeRequest(`priorities?${query}`);
+}
+
+async function getPriority(priorityId, opts = {}) {
+  const data = await makeRequest(`priorities/${priorityId}`);
+  if (isLight() && opts.isShort !== false) return { id: data?.id, name: data?.name };
+  return data;
+}
+
 // Language functions
 async function getLanguages(params = {}) {
   const query = buildListQuery(params);
@@ -906,6 +918,8 @@ export {
   getProfessions, getProfession, createProfession, updateProfession,
   // Status functions
   getStatuses, getStatus, createStatus, updateStatus,
+  // Priority functions
+  getPriorities, getPriority,
   // Language functions
   getLanguages, getLanguage, createLanguage, updateLanguage,
   // Term Type functions
