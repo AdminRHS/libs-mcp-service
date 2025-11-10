@@ -285,7 +285,7 @@ export async function update({ resource, id, payload }) {
 }
 
 // Re-export essential specialized handlers for direct routing
-export { getTermTypes, findExistingResponsibilityTerms, findExistingSkillTerms, createTerm, updateTerm };
+export { getTermTypes, getPriorities, findExistingResponsibilityTerms, findExistingSkillTerms, createTerm, updateTerm };
 
 // Tool handlers mapping
 const toolHandlers = {
