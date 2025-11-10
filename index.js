@@ -5,7 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { API_TOKEN, API_BASE_URL } from './config.js';
 import { tools } from './tools.js';
-import { list as unifiedList, get as unifiedGet, create as unifiedCreate, update as unifiedUpdate, findExistingResponsibilityTerms, getTermTypes, createTerm, updateTerm } from './handlers.js';
+import { list as unifiedList, get as unifiedGet, create as unifiedCreate, update as unifiedUpdate, findExistingResponsibilityTerms, getTermTypes, getPriorities, getPriority, createTerm, updateTerm } from './handlers.js';
 import { handleError, formatMCPError, APIError } from './src/errors.js';
 import { rateLimiter } from './src/rateLimit.js';
 
@@ -68,6 +68,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       // essential specialized tools
       case 'get_term_types':
         result = await getTermTypes(args);
+        break;
+      case 'get_priorities':
+        result = await getPriorities(args);
+        break;
+      case 'get_priority':
+        result = await getPriority(args.id, { isShort: args.isShort === 'true' });
         break;
       case 'find_existing_responsibility_terms':
         result = await findExistingResponsibilityTerms(args);

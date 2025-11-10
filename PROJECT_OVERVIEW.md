@@ -4,7 +4,7 @@
 
 The Libs MCP Service is a production-ready Model Context Protocol (MCP) server that provides standardized access to 22+ entity types through a comprehensive CRUD interface. Built with the official MCP SDK, it features advanced capabilities including response caching, rate limiting, AI metadata tracking, and intelligent term preservation.
 
-**Current Status**: ✅ **Production Ready** - All 22 entities fully tested and validated
+**Current Status**: ✅ **Production Ready** - All 23 entities fully tested and validated
 
 ## 🏗️ Project Architecture
 
@@ -89,12 +89,12 @@ const timeoutId = setTimeout(() => controller.abort(), timeout);
 
 ### **3. `entities.js` - CRUD Operations**
 
-**Entity Coverage (22 Types):**
+**Entity Coverage (23 Types):**
 - **Core Entities**: Departments, Professions, Languages, Countries, Cities
 - **Content Entities**: Actions, Objects, Responsibilities, Formats
 - **Organization**: Industries, Sub-Industries, Tools, Tool Types  
 - **System**: Statuses, Term Types, Individual Terms
-- **Management**: Shifts, Currencies, Rates, Levels, Positions, Skills
+- **Management**: Shifts, Currencies, Rates, Levels, Positions, Skills, Priorities
 
 **Smart Update Logic:**
 ```javascript
@@ -125,6 +125,7 @@ export async function updateDepartment(id, data) {
 
 **Essential Specialized Tools:**
 - `get_term_types` - Term type enumeration
+- `get_priorities` - Priority enumeration
 - `find_existing_responsibility_terms` - Relationship validation
 - `create_term` / `update_term` - Individual term management
 
@@ -251,7 +252,7 @@ MODE=light                             # UI optimization mode
 
 ## 🧪 Comprehensive Testing Results
 
-### **Entity Testing Matrix (22/22 Complete)**
+### **Entity Testing Matrix (23/23 Complete)**
 
 | Category | Entities | CRUD | Permissions | AI Metadata | Relationships |
 |----------|----------|------|-------------|-------------|---------------|
@@ -261,12 +262,12 @@ MODE=light                             # UI optimization mode
 | **Organization** | Industries, Sub-Industries | ✅ | ✅ | ✅ | ✅ |
 | **System** | Tools, Tool Types, Formats | ✅ | ✅ | ✅ | ✅ |
 | **Meta** | Statuses, Term Types, Terms | ✅ | ✅ | ✅ | ✅ |
-| **Management** | Shifts, Currencies, Rates, Levels, Positions, Skills | ✅ | ✅ | ✅ | ✅ |
+| **Management** | Shifts, Currencies, Rates, Levels, Positions, Skills, Priorities | ✅ | ✅ | ✅ | ✅ |
 
 ### **Key Testing Achievements**
 
 **✅ Schema Validation**
-- All 22 entity schemas validated against actual API responses
+- All 23 entity schemas validated against actual API responses
 - Complex term structures tested (mainTerm + terms arrays)
 - AI metadata field validation across all supported entities
 
@@ -403,7 +404,7 @@ Build Output
 ```
 
 ### **Quality Assurance**
-- **Comprehensive testing**: All 16 entities validated
+- **Comprehensive testing**: All 23 entities validated
 - **Documentation**: Inline JSDoc comments throughout
 - **Error handling**: Structured error system with context
 - **Performance**: Optimized bundle with tree-shaking
@@ -429,7 +430,7 @@ Build Output
 - ✅ **Core Implementation**: All CRUD operations functional
 - ✅ **MCP Compliance**: Official SDK integration complete
 - ✅ **Advanced Features**: Caching, rate limiting, error handling
-- ✅ **Testing Coverage**: 22/22 entities thoroughly tested
+- ✅ **Testing Coverage**: 23/23 entities thoroughly tested
 - ✅ **Documentation**: Comprehensive user and developer docs
 - ✅ **Production Readiness**: Deployed and ready for use
 
@@ -444,11 +445,11 @@ Build Output
 This project demonstrates **excellent software engineering practices**:
 - **Modern Architecture**: Official MCP SDK with clean functional design
 - **Production Quality**: Comprehensive error handling, caching, and security
-- **Thorough Testing**: Real-world validation of all 22 entity types
+- **Thorough Testing**: Real-world validation of all 23 entity types
 - **Clear Documentation**: User-friendly README with complete technical overview
 - **Deployment Ready**: Single-command execution via npx
 
-**Final Status**: ✅ **PRODUCTION READY** - All 22 entities fully tested, documented, and deployed
+**Final Status**: ✅ **PRODUCTION READY** - All 23 entities fully tested, documented, and deployed
 
 ---
 

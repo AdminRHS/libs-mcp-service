@@ -676,6 +676,30 @@ const tools = [
     }
   },
   {
+    name: 'get_priorities',
+    description: 'Get all priorities',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        page: { type: 'number', description: 'Page number (default: 1)' },
+        limit: { type: 'number', description: 'Number of priorities per page (default: 10)' },
+        search: { type: 'string', description: 'Search by priority name' }
+      }
+    }
+  },
+  {
+    name: 'get_priority',
+    description: 'Get single priority by ID',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'Priority ID - REQUIRED' },
+        isShort: { type: 'string', enum: ['true','false'], description: 'Return short form (ID and name only)' }
+      },
+      required: ['id']
+    }
+  },
+  {
     name: 'find_existing_responsibility_terms',
     description: 'Find existing Actions and Objects by language to check what terms already exist. Use this BEFORE adding new terms to responsibilities. This tool helps you find existing responsibility combinations or check if a specific action-object pair already has terms.',
     inputSchema: {
